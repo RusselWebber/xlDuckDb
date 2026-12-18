@@ -19,10 +19,10 @@ public class UnitTestDuckDbQueries
     [Fact]
     public void TestBigInt()
     {
-        var data = DuckDbHelper.ExecuteQuery("SELECT 1::BIGINT");
+        var data = DuckDbHelper.ExecuteQuery("SELECT -9223372036854775807::BIGINT");
         Assert.NotNull(data);
         Assert.IsType<long>(data[1, 0]);
-        Assert.Equal(1L, data[1, 0]);
+        Assert.Equal(-9223372036854775807L, data[1, 0]);
     }
 
     [Fact]
@@ -37,10 +37,18 @@ public class UnitTestDuckDbQueries
     [Fact]
     public void TestUBigInt()
     {
-        var data = DuckDbHelper.ExecuteQuery("SELECT 1::UBIGINT");
+        var data = DuckDbHelper.ExecuteQuery("SELECT 9223372036854775807::UBIGINT");
         Assert.NotNull(data);
         Assert.IsType<long>(data[1, 0]);
-        Assert.Equal(1L, data[1, 0]);
+        Assert.Equal(9223372036854775807L, data[1, 0]);
+    }
+
+    [Fact]
+    public void TestLargeUBigInt()
+    {
+        var data = DuckDbHelper.ExecuteQuery("SELECT 18446744073709551615::UBIGINT");
+        Assert.NotNull(data);
+        Assert.Equal(ExcelError.ExcelErrorNum, data[1, 0]);
     }
 
     [Fact]
@@ -129,37 +137,71 @@ public class UnitTestDuckDbQueries
     [Fact]
     public void TestHugeInt()
     {
-        var data = DuckDbHelper.ExecuteQuery("SELECT 1::HUGEINT");
+        var data = DuckDbHelper.ExecuteQuery("SELECT -9223372036854775808::HUGEINT");
         Assert.NotNull(data);
         Assert.IsType<long>(data[1, 0]);
-        Assert.Equal(1L, data[1, 0]);
+        Assert.Equal(-9223372036854775808L, data[1, 0]);
     }
 
     [Fact]
     public void TestUHugeInt()
     {
-        var data = DuckDbHelper.ExecuteQuery("SELECT 1::UHUGEINT");
+        var data = DuckDbHelper.ExecuteQuery("SELECT 9223372036854775807::UHUGEINT");
         Assert.NotNull(data);
         Assert.IsType<long>(data[1, 0]);
-        Assert.Equal(1L, data[1, 0]);
+        Assert.Equal(9223372036854775807L, data[1, 0]);
+    }
+
+    [Fact]
+    public void TestLargeUHugeInt()
+    {
+        var data = DuckDbHelper.ExecuteQuery("SELECT 340282366920938463463374607431768211455::UHUGEINT");
+        Assert.NotNull(data);
+        Assert.Equal(ExcelError.ExcelErrorNum, data[1, 0]);
     }
 
     [Fact]
     public void TestInteger()
     {
-        var data = DuckDbHelper.ExecuteQuery("SELECT 1::INT");
+        var data = DuckDbHelper.ExecuteQuery("SELECT -2147483647::INT");
         Assert.NotNull(data);
         Assert.IsType<int>(data[1, 0]);
-        Assert.Equal(1, data[1, 0]);
+        Assert.Equal(-2147483647, data[1, 0]);
+    }
+
+    [Fact]
+    public void TestNullInteger()
+    {
+        var data = DuckDbHelper.ExecuteQuery("SELECT NULL::INT");
+        Assert.NotNull(data);
+        Assert.Equal(ExcelError.ExcelErrorNA, data[1, 0]);
     }
 
     [Fact]
     public void TestUInteger()
     {
-        var data = DuckDbHelper.ExecuteQuery("SELECT 1::UINTEGER");
+        var data = DuckDbHelper.ExecuteQuery("SELECT 4294967295::UINTEGER");
         Assert.NotNull(data);
-        Assert.IsType<uint>(data[1, 0]);
-        Assert.Equal((uint)1, data[1, 0]);
+        Assert.IsType<long>(data[1, 0]);
+        Assert.Equal(4294967295L, data[1, 0]);
+    }
+
+    [Fact]
+    public void TestNullUInteger()
+    {
+        var data = DuckDbHelper.ExecuteQuery("SELECT NULL::UINTEGER");
+        Assert.NotNull(data);
+        Assert.Equal(ExcelError.ExcelErrorNA, data[1, 0]);
+    }
+
+    [Fact]
+    public void TestLargeUInteger()
+    {
+        // Too large for int, but fits in long
+        var data = DuckDbHelper.ExecuteQuery("SELECT 4294967295::UINTEGER");
+        Assert.NotNull(data);
+        Assert.IsType<long>(data[1, 0]);
+        Assert.Equal((long)4294967295, data[1, 0]);
     }
 
     [Fact]
@@ -213,10 +255,10 @@ public class UnitTestDuckDbQueries
     [Fact]
     public void TestUSmallInteger()
     {
-        var data = DuckDbHelper.ExecuteQuery("SELECT 1::USMALLINT");
+        var data = DuckDbHelper.ExecuteQuery("SELECT 65535::USMALLINT");
         Assert.NotNull(data);
         Assert.IsType<ushort>(data[1, 0]);
-        Assert.Equal((ushort)1, data[1, 0]);
+        Assert.Equal((ushort)65535, data[1, 0]);
     }
 
     [Fact]
